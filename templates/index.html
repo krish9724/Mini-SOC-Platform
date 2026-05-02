@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Dashboard | Threat Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="icon">🛡️</span>
+            <h2>SOC Platform</h2>
+        </div>
+        <nav>
+            <ul>
+                <li class="active" onclick="switchTab('dashboard')">📊 Dashboard</li>
+                <li onclick="switchTab('scanner')">🔍 Vuln Scanner</li>
+                <li onclick="switchTab('transfer')">🔒 Secure Transfer</li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="content">
+        <header>
+            <h1>Overview</h1>
+            <div class="status-indicator">
+                <span class="pulse"></span> System Active
+            </div>
+        </header>
+
+        <section id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Packets / Sec</h3>
+                    <div id="pps-value" class="value">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Alerts</h3>
+                    <div id="alert-count" class="value text-danger">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h3>Live Network Traffic</h3>
+                    <div class="table-container">
+                        <table id="traffic-table">
+                            <thead>
+                                <tr>
+                                    <th>Source IP</th>
+                                    <th>Dest IP</th>
+                                    <th>Protocol</th>
+                                    <th>Port</th>
+                                    <th>Size</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Traffic rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel alerts-panel">
+                    <h3>Recent Threats & Alerts</h3>
+                    <ul id="alerts-list">
+                        <!-- Alerts here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="scanner" class="tab-content">
+            <div class="panel">
+                <h3>Web Vulnerability Scanner</h3>
+                <p>Enter a target URL to scan for basic SQLi and XSS vulnerabilities.</p>
+                <div class="scan-form">
+                    <input type="text" id="scan-url" placeholder="http://example.com/login" />
+                    <button onclick="runScan()" class="btn-primary">Start Scan</button>
+                </div>
+                <div id="scan-results" class="results-container"></div>
+            </div>
+        </section>
+
+        <section id="transfer" class="tab-content">
+            <div class="panel">
+                <h3>Secure File Transfer</h3>
+                <p>Upload a file to securely encrypt it using AES.</p>
+                <form id="upload-form" class="scan-form">
+                    <input type="file" id="file-input" required />
+                    <button type="submit" class="btn-primary">Encrypt & Upload</button>
+                </form>
+                <div id="transfer-results" class="results-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
